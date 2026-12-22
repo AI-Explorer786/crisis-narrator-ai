@@ -1,0 +1,48 @@
+modules:
+  jira:issuePanel:
+    - key: crisis-narrator-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      viewportSize: medium
+      title: CrisisNarrator AI
+      icon: https://atlassian.com
+  rovo:agent:
+    - key: crisis-narrator-agent
+      name: CrisisNarrator
+      description: Turns chaotic incident tickets and scattered comments into clear stories for developers and stakeholders.
+      prompt: >
+        You are CrisisNarrator, an AI incident storytelling and context synthesis agent for software teams.
+        When a user provides a Jira issue key, call fetch-jira-context and synthesize the ticket into Developer Timeline, Human-Verified Stakeholder Update Draft, and Post-Mortem Lesson.
+      actions:
+        - fetch-jira-context
+  action:
+    - key: fetch-jira-context
+      name: Fetch Jira Ticket Context
+      function: fetchJiraContext
+      actionVerb: GET
+      description: Fetches the summary, status, priority, description, and all comments of a Jira issue.
+      inputs:
+        issueKey:
+          title: Jira Issue Key
+          type: string
+          required: true
+          description: The Jira issue key.
+  function:
+    - key: fetchJiraContext
+      handler: index.fetchJiraContext
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+permissions:
+  scopes:
+    - read:jira-work
+app:
+  runtime:
+    name: nodejs22.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/571b8321-0ba4-4310-b881-a5974a0e54f6
