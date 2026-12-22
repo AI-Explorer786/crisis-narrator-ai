@@ -37,4 +37,4 @@ forge install
 ```
 
 ## 🏆 Hackathon Submission
-Built for **Codegeist 2026** under the **Apps for Software Teams** category (eligible for **Best Agents - Rovo/Assignable agents**).
+Built for **Codegeist 2026** under the **Apps for Software Teams** category.
